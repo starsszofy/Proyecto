@@ -1,0 +1,3638 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Academico 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- /// VISTA LOGIN: pantalla inicial con formulario de acceso al sistema -->
+    <div id="vistaLogin">
+      <header class="header">
+        <div class="container header-inner">
+          <div class="logo">
+            <span class="icono-logo">◈</span>
+            <span class="texto-logo"
+              >ACADEMICO <span class="texto-azul">2026</span></span
+            >
+          </div>
+          <nav>
+            <a href="#" class="enlace-nav">Inicio</a>
+            <a href="#" class="enlace-nav">Soporte</a>
+            <a href="#" class="enlace-nav">Contacto</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="centro-principal">
+        <section class="caja-login">
+          <div class="panel-login">
+            <p class="etiqueta-pequena texto-azul">PLATAFORMA</p>
+            <h2 class="titulo-panel">Portal<br />Academico</h2>
+            <p class="texto-atenuado">Ingenieria Web — Ciclo 2026</p>
+            <div class="separador-rojo"></div>
+            <ul class="lista-caracteristicas">
+              <li>Acceso personalizado</li>
+              <li>Gestion de materias</li>
+              <li>Recursos en linea</li>
+            </ul>
+          </div>
+
+          <div class="tarjeta-login">
+            <h1 class="titulo-tarjeta">INICIAR SESION</h1>
+            <p class="texto-atenuado mb-md">
+              Ingresa tus credenciales de acceso
+            </p>
+            <div class="linea-acento mb-lg"></div>
+
+            <!-- /// FORMULARIO LOGIN: captura usuario y contrasena, validado en main.js -->
+            <form id="formularioLogin" novalidate>
+              <div class="grupo-campo">
+                <label for="usuario" class="etiqueta-campo">USUARIO</label>
+                <input
+                  type="text"
+                  id="usuario"
+                  name="usuario"
+                  class="campo-input sin-icono"
+                  placeholder="Nombre de usuario"
+                  autocomplete="username"
+                />
+              </div>
+
+              <div class="grupo-campo">
+                <label for="contrasena" class="etiqueta-campo"
+                  >CONTRASENA</label
+                >
+                <div class="envoltura-input">
+                  <input
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    class="campo-input"
+                    placeholder="Contrasena"
+                    autocomplete="current-password"
+                  />
+                  <!-- /// BOTON OJO: alterna visibilidad de la contrasena -->
+                  <button
+                    type="button"
+                    id="alternarContrasena"
+                    class="boton-ojo"
+                  >
+                    <svg
+                      id="iconoOjo"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                      ></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- /// ZONA DE RETROALIMENTACION: muestra errores, exitos o advertencias del login -->
+              <div id="mensajeAcceso" class="mensaje oculto"></div>
+              <div id="envolturaBarra" class="envoltura-barra oculto">
+                <div id="rellenoBarra" class="relleno-barra"></div>
+              </div>
+
+              <button type="submit" id="botonAcceder" class="boton-primario">
+                <span id="textoBoton">ACCEDER AL PORTAL</span>
+                <span class="flecha-boton">→</span>
+              </button>
+
+              <div class="enlaces-formulario">
+                <a href="#" class="enlace-atenuado">Olvidaste tu contrasena?</a>
+                <span class="punto-separador">·</span>
+                <a href="#" class="enlace-atenuado">Primera vez aqui</a>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="pie-pagina">
+        <div class="container pie-interior">
+          <p class="texto-atenuado etiqueta-pequena">
+            © 2026 Portal Academico — Ingenieria Web
+          </p>
+          <p class="texto-atenuado etiqueta-pequena">
+            <span class="texto-rojo">DEMO</span>
+            &nbsp;usuario <code>alumno_2026</code> · contrasena
+            <code>ingenieria</code>
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- /// VISTA REGISTRO: segundo paso del flujo, captura datos del perfil academico -->
+    <div id="vistaRegistro" class="oculto">
+      <header class="header">
+        <div class="container header-inner">
+          <div class="logo">
+            <span class="icono-logo">◈</span>
+            <span class="texto-logo"
+              >ACADEMICO <span class="texto-azul">2026</span></span
+            >
+          </div>
+          <div class="nav-dashboard">
+            <button id="botonRegresarRegistro" class="boton-regresar">
+              ← Regresar
+            </button>
+            <span class="insignia-usuario"
+              >Paso <span class="texto-azul">1 de 2</span> — Registro</span
+            >
+          </div>
+        </div>
+      </header>
+
+      <!-- /// AVISO FLOTANTE: aparece cuando el usuario intenta regresar desde el registro -->
+      <div
+        id="mensajeRegresarRegistro"
+        class="mensaje oculto aviso-regresar"
+      ></div>
+
+      <main class="centro-principal">
+        <section class="caja-registro">
+          <div class="panel-registro">
+            <p class="etiqueta-pequena texto-azul">BIENVENIDO</p>
+            <h2 class="titulo-panel">Registro<br />de Interes</h2>
+            <p class="texto-atenuado">Ingenieria Web — Ciclo 2026</p>
+            <div class="separador-rojo"></div>
+            <p
+              class="texto-atenuado"
+              style="font-size: 0.82rem; line-height: 1.6"
+            >
+              Completa tu perfil academico para personalizar tu experiencia en
+              el portal.
+            </p>
+          </div>
+
+          <div class="tarjeta-login">
+            <h1 class="titulo-tarjeta">PERFIL ACADEMICO</h1>
+            <p class="texto-atenuado mb-md">
+              Completa tus datos para continuar
+            </p>
+            <div class="linea-acento mb-lg"></div>
+
+            <!-- /// FORMULARIO REGISTRO: recopila nombre, edad, correo y carreras de interes -->
+            <form id="formularioRegistro" novalidate>
+              <div class="grupo-campo">
+                <label for="regNombre" class="etiqueta-campo"
+                  >NOMBRE COMPLETO</label
+                >
+                <!-- /// BOTON SUGERIR: llama a la API externa para autocompletar el nombre -->
+                <div class="envoltura-input envoltura-sugerir">
+                  <input
+                    type="text"
+                    id="regNombre"
+                    name="regNombre"
+                    class="campo-input"
+                    placeholder="Tu nombre completo"
+                    autocomplete="name"
+                  />
+                  <button type="button" id="botonSugerir" class="boton-sugerir">
+                    <span id="textoSugerir">Sugerir</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="fila-dos-columnas">
+                <div class="grupo-campo">
+                  <label for="regEdad" class="etiqueta-campo">EDAD</label>
+                  <input
+                    type="number"
+                    id="regEdad"
+                    name="regEdad"
+                    class="campo-input sin-icono"
+                    placeholder="Tu edad"
+                    min="14"
+                    max="99"
+                  />
+                </div>
+                <div class="grupo-campo">
+                  <label for="regCorreo" class="etiqueta-campo">CORREO</label>
+                  <input
+                    type="email"
+                    id="regCorreo"
+                    name="regCorreo"
+                    class="campo-input sin-icono"
+                    placeholder="correo@ejemplo.com"
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <!-- /// SELECTORES DE CARRERA: sincronizan entre si para evitar seleccion duplicada -->
+              <div class="grupo-campo">
+                <label for="regCarrera1" class="etiqueta-campo"
+                  >CARRERA DE INTERES PRINCIPAL</label
+                >
+                <select
+                  id="regCarrera1"
+                  name="regCarrera1"
+                  class="campo-input campo-select sin-icono"
+                >
+                  <option value="">-- Selecciona una carrera --</option>
+                  <option value="Ingenieria en Sistemas Computacionales">
+                    Ingenieria en Sistemas Computacionales
+                  </option>
+                  <option value="Ingenieria en Computacion">
+                    Ingenieria en Computacion
+                  </option>
+                  <option value="Ingenieria en Software">
+                    Ingenieria en Software
+                  </option>
+                  <option value="Ingenieria en Redes y Telecomunicaciones">
+                    Ingenieria en Redes y Telecomunicaciones
+                  </option>
+                  <option value="Ingenieria en Ciberseguridad">
+                    Ingenieria en Ciberseguridad
+                  </option>
+                  <option value="Ingenieria Industrial">
+                    Ingenieria Industrial
+                  </option>
+                  <option value="Licenciatura en Administracion">
+                    Licenciatura en Administracion
+                  </option>
+                  <option value="Licenciatura en Derecho">
+                    Licenciatura en Derecho
+                  </option>
+                  <option value="Medicina">Medicina</option>
+                  <option value="Psicologia">Psicologia</option>
+                  <option value="Contaduria Publica">Contaduria Publica</option>
+                  <option value="Diseno Grafico">Diseno Grafico</option>
+                </select>
+              </div>
+
+              <div class="grupo-campo">
+                <label for="regCarrera2" class="etiqueta-campo"
+                  >SEGUNDA CARRERA DE INTERES</label
+                >
+                <select
+                  id="regCarrera2"
+                  name="regCarrera2"
+                  class="campo-input campo-select sin-icono"
+                >
+                  <option value="">-- Selecciona una carrera --</option>
+                  <option value="Ingenieria en Sistemas Computacionales">
+                    Ingenieria en Sistemas Computacionales
+                  </option>
+                  <option value="Ingenieria en Computacion">
+                    Ingenieria en Computacion
+                  </option>
+                  <option value="Ingenieria en Software">
+                    Ingenieria en Software
+                  </option>
+                  <option value="Ingenieria en Redes y Telecomunicaciones">
+                    Ingenieria en Redes y Telecomunicaciones
+                  </option>
+                  <option value="Ingenieria en Ciberseguridad">
+                    Ingenieria en Ciberseguridad
+                  </option>
+                  <option value="Ingenieria Industrial">
+                    Ingenieria Industrial
+                  </option>
+                  <option value="Licenciatura en Administracion">
+                    Licenciatura en Administracion
+                  </option>
+                  <option value="Licenciatura en Derecho">
+                    Licenciatura en Derecho
+                  </option>
+                  <option value="Medicina">Medicina</option>
+                  <option value="Psicologia">Psicologia</option>
+                  <option value="Contaduria Publica">Contaduria Publica</option>
+                  <option value="Diseno Grafico">Diseno Grafico</option>
+                </select>
+              </div>
+
+              <div id="mensajeRegistro" class="mensaje oculto"></div>
+
+              <button type="submit" id="botonRegistrar" class="boton-primario">
+                <span id="textoBotonRegistro">CONTINUAR AL PORTAL</span>
+                <span class="flecha-boton">→</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="pie-pagina">
+        <div class="container pie-interior">
+          <p class="texto-atenuado etiqueta-pequena">
+            © 2026 Portal Academico — Ingenieria Web
+          </p>
+          <p class="texto-atenuado etiqueta-pequena">
+            Tu informacion es solo para fines academicos
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- /// VISTA DASHBOARD: pantalla principal del portal, visible tras completar el registro -->
+    <div id="vistaDashboard" class="oculto">
+      <header class="header">
+        <div class="container header-inner">
+          <div class="logo">
+            <span class="icono-logo">◈</span>
+            <span class="texto-logo"
+              >ACADEMICO <span class="texto-azul">2026</span></span
+            >
+          </div>
+          <div class="nav-dashboard">
+            <!-- /// BOTON HAMBURGUESA: solo visible en movil, abre el menu lateral -->
+            <button
+              id="botonMenuMovil"
+              class="boton-menu-movil"
+              aria-label="Abrir menu"
+            >
+              <span></span><span></span><span></span>
+            </button>
+            <div class="bloque-reloj-usuario">
+              <span id="relojHeader" class="reloj-header">—</span>
+              <span class="separador-header">|</span>
+              <span class="insignia-usuario"
+                >Usuario:
+                <span id="nombreInsignia" class="texto-azul">—</span></span
+              >
+            </div>
+            <button id="botonCerrarSesion" class="boton-cerrar-sesion">
+              Cerrar Sesion
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="contenedor-dashboard">
+        <!-- /// MENU LATERAL: navegacion principal entre universidades y gestor -->
+        <aside id="menuLateral" class="menu-lateral">
+          <div class="menu-lateral-interior">
+            <p class="etiqueta-menu">UNIVERSIDADES</p>
+            <div class="item-universidad activo" data-id="univermilenium">
+              <div class="logo-universidad-mini">
+                <img
+                  src="Univer_Logo.png"
+                  alt="UniverMilenium"
+                  class="img-logo-mini"
+                />
+              </div>
+              <span class="nombre-universidad">UniverMilenium</span>
+            </div>
+            <div class="item-universidad" data-id="ipn">
+              <div class="logo-universidad-mini">
+                <img src="IPN_Logo.png" alt="IPN" class="img-logo-mini" />
+              </div>
+              <span class="nombre-universidad">IPN — ESCOM</span>
+            </div>
+            <div class="item-universidad" data-id="unam">
+              <div class="logo-universidad-mini">
+                <img src="UNAM_Logo.png" alt="UNAM" class="img-logo-mini" />
+              </div>
+              <span class="nombre-universidad">UNAM — FI</span>
+            </div>
+            <div class="item-universidad sin-funcion" data-id="tec">
+              <div class="logo-universidad-mini">
+                <img
+                  src="TEC_LOGO.png"
+                  alt="Tec de Monterrey"
+                  class="img-logo-mini"
+                />
+              </div>
+              <span class="nombre-universidad">Tec de Monterrey</span>
+              <span class="etiqueta-pronto">PRONTO</span>
+            </div>
+            <div class="item-universidad sin-funcion" data-id="uvm">
+              <div class="logo-universidad-mini">
+                <img src="UVM_Logo.png" alt="UVM" class="img-logo-mini" />
+              </div>
+              <span class="nombre-universidad">UVM</span>
+              <span class="etiqueta-pronto">PRONTO</span>
+            </div>
+
+            <div class="separador-menu"></div>
+            <p class="etiqueta-menu">GESTION</p>
+
+            <!-- /// ITEM GESTOR: acceso al panel de administracion de usuarios -->
+            <div
+              class="item-universidad"
+              data-id="gestorUsuarios"
+              id="itemGestor"
+            >
+              <div class="logo-universidad-mini icono-gestor">
+                <span>DB</span>
+              </div>
+              <span class="nombre-universidad">Gestor de Usuarios</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- /// FONDO OSCURO MOVIL: se activa al abrir el menu en pantallas pequenas -->
+        <div id="fondoMenuMovil" class="fondo-menu-movil"></div>
+
+        <main class="principal-dashboard">
+          <!-- /// PANEL DASHBOARD: vista inicial con bienvenida, estadisticas, materias y universidades -->
+          <div id="panelDashboard">
+            <section class="bloque-bienvenida">
+              <img
+                id="imagenDashboard"
+                src="Img_Perfil.png"
+                alt="Imagen institucional"
+                class="imagen-dashboard"
+              />
+              <div>
+                <p class="etiqueta-pequena texto-azul">ACCESO CONCEDIDO</p>
+                <h1 class="titulo-bienvenida">
+                  Bienvenido,<br />
+                  <span id="nombreDashboard" class="texto-azul">—</span>
+                </h1>
+                <p class="texto-atenuado etiqueta-pequena">
+                  Sesion iniciada a las <span id="horaDashboard">—</span> ·
+                  Ingenieria Web
+                </p>
+              </div>
+            </section>
+
+            <section>
+              <p class="etiqueta-seccion">RESUMEN DEL CICLO</p>
+              <div class="cuadricula-estadisticas">
+                <div class="tarjeta-estadistica">
+                  <p class="numero-estadistica">5</p>
+                  <p class="etiqueta-pequena texto-atenuado">
+                    Materias activas
+                  </p>
+                </div>
+                <div class="tarjeta-estadistica">
+                  <p class="numero-estadistica">87<small>%</small></p>
+                  <p class="etiqueta-pequena texto-atenuado">
+                    Promedio general
+                  </p>
+                </div>
+                <div class="tarjeta-estadistica">
+                  <p class="numero-estadistica">3</p>
+                  <p class="etiqueta-pequena texto-atenuado">
+                    Tareas pendientes
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <p class="etiqueta-seccion">MIS MATERIAS</p>
+              <div class="cuadricula-materias">
+                <div class="tarjeta-materia">
+                  <span class="icono-materia">🌐</span>
+                  <div>
+                    <p class="nombre-materia">Protocolos de enrutamiento</p>
+                    <p class="etiqueta-pequena texto-atenuado">
+                      Prof. GERARDO HERNANDEZ OREGON
+                    </p>
+                  </div>
+                  <span class="insignia insignia-azul">ACTIVA</span>
+                </div>
+                <div class="tarjeta-materia">
+                  <span class="icono-materia">💻</span>
+                  <div>
+                    <p class="nombre-materia">Diseno y Programacion WEB</p>
+                    <p class="etiqueta-pequena texto-atenuado">
+                      Prof. MAURICIO ROMERO CAMACHO
+                    </p>
+                  </div>
+                  <span class="insignia insignia-azul">ACTIVA</span>
+                </div>
+                <div class="tarjeta-materia">
+                  <span class="icono-materia">🗄️</span>
+                  <div>
+                    <p class="nombre-materia">Bases de datos</p>
+                    <p class="etiqueta-pequena texto-atenuado">
+                      Prof. JONATHAN OMAR MORENO RIVERA
+                    </p>
+                  </div>
+                  <span class="insignia insignia-amarilla">TAREA</span>
+                </div>
+                <div class="tarjeta-materia">
+                  <span class="icono-materia">🧠</span>
+                  <div>
+                    <p class="nombre-materia">Psicologia del desarrollo</p>
+                    <p class="etiqueta-pequena texto-atenuado">
+                      Prof. MARIA ISABEL RANGEL MIRANDA
+                    </p>
+                  </div>
+                  <span class="insignia insignia-azul">ACTIVA</span>
+                </div>
+                <div class="tarjeta-materia">
+                  <span class="icono-materia">📐</span>
+                  <div>
+                    <p class="nombre-materia">Analisis Vectorial</p>
+                    <p class="etiqueta-pequena texto-atenuado">
+                      Prof. CAROLINA LOPEZ AGUILAR
+                    </p>
+                  </div>
+                  <span class="insignia insignia-amarilla">TAREA</span>
+                </div>
+              </div>
+            </section>
+
+            <section id="seccionUniversidades">
+              <p class="etiqueta-seccion">EXPLORAR UNIVERSIDADES</p>
+              <div class="cuadricula-universidades">
+                <div class="tarjeta-universidad" data-id="univermilenium">
+                  <div class="universidad-header">
+                    <div class="universidad-icono-logo">
+                      <img
+                        src="Univer_Logo.png"
+                        alt="UniverMilenium"
+                        class="img-logo-tarjeta"
+                      />
+                    </div>
+                    <div>
+                      <p class="universidad-nombre">UniverMilenium</p>
+                      <p class="etiqueta-pequena texto-atenuado">
+                        Ing. en Sistemas Computacionales
+                      </p>
+                    </div>
+                  </div>
+                  <p class="universidad-desc">
+                    Formacion por cuatrimestres con enfoque practico en
+                    desarrollo de software, redes e infraestructura tecnologica.
+                  </p>
+                  <div class="universidad-acciones">
+                    <!-- /// BOTON PLAN: abre el panel de plan academico para esta universidad via JS -->
+                    <button
+                      class="boton-universidad boton-universidad-mia"
+                      data-plan="univermilenium"
+                    >
+                      Plan academico
+                    </button>
+                    <a
+                      href="https://www.univermilenium.edu.mx/licenciatura-en-ingenieria-en-sistemas-computacionales/"
+                      target="_blank"
+                      class="boton-universidad boton-universidad-oficial"
+                      >Sitio oficial</a
+                    >
+                  </div>
+                </div>
+
+                <div class="tarjeta-universidad" data-id="ipn">
+                  <div class="universidad-header">
+                    <div class="universidad-icono-logo">
+                      <img
+                        src="IPN_Logo.png"
+                        alt="IPN ESCOM"
+                        class="img-logo-tarjeta"
+                      />
+                    </div>
+                    <div>
+                      <p class="universidad-nombre">IPN — ESCOM</p>
+                      <p class="etiqueta-pequena texto-atenuado">
+                        Ing. en Sistemas Computacionales
+                      </p>
+                    </div>
+                  </div>
+                  <p class="universidad-desc">
+                    Plan de 9 semestres con enfasis en desarrollo de software,
+                    hardware, redes y sistemas distribuidos con formacion
+                    cientifica solida.
+                  </p>
+                  <div class="universidad-acciones">
+                    <button
+                      class="boton-universidad boton-universidad-mia"
+                      data-plan="ipn"
+                    >
+                      Plan academico
+                    </button>
+                    <a
+                      href="https://www.ipn.mx"
+                      target="_blank"
+                      class="boton-universidad boton-universidad-oficial"
+                      >Sitio oficial</a
+                    >
+                  </div>
+                </div>
+
+                <div class="tarjeta-universidad" data-id="unam">
+                  <div class="universidad-header">
+                    <div class="universidad-icono-logo">
+                      <img
+                        src="UNAM_Logo.png"
+                        alt="UNAM FI"
+                        class="img-logo-tarjeta"
+                      />
+                    </div>
+                    <div>
+                      <p class="universidad-nombre">UNAM — FI</p>
+                      <p class="etiqueta-pequena texto-atenuado">
+                        Ingenieria en Computacion
+                      </p>
+                    </div>
+                  </div>
+                  <p class="universidad-desc">
+                    Plan de 9 semestres con base cientifica robusta en
+                    matematicas, fisica, hardware y software con modulos
+                    terminales especializados.
+                  </p>
+                  <div class="universidad-acciones">
+                    <button
+                      class="boton-universidad boton-universidad-mia"
+                      data-plan="unam"
+                    >
+                      Plan academico
+                    </button>
+                    <a
+                      href="https://oferta.unam.mx/ingenieria-en-computacion.html"
+                      target="_blank"
+                      class="boton-universidad boton-universidad-oficial"
+                      >Sitio oficial</a
+                    >
+                  </div>
+                </div>
+
+                <div class="tarjeta-universidad bloqueada" data-id="tec">
+                  <div class="universidad-header">
+                    <div class="universidad-icono-logo">
+                      <img
+                        src="TEC_LOGO.png"
+                        alt="Tec de Monterrey"
+                        class="img-logo-tarjeta"
+                      />
+                    </div>
+                    <div>
+                      <p class="universidad-nombre">Tec de Monterrey</p>
+                      <p class="etiqueta-pequena texto-atenuado">
+                        Proximamente disponible
+                      </p>
+                    </div>
+                  </div>
+                  <p class="universidad-desc">
+                    Informacion en preparacion. Proximamente podras consultar el
+                    plan de estudios y enlace oficial.
+                  </p>
+                  <div class="universidad-acciones">
+                    <span class="boton-universidad boton-deshabilitado"
+                      >Proximamente</span
+                    >
+                  </div>
+                </div>
+
+                <div class="tarjeta-universidad bloqueada" data-id="uvm">
+                  <div class="universidad-header">
+                    <div class="universidad-icono-logo">
+                      <img
+                        src="UVM_Logo.png"
+                        alt="UVM"
+                        class="img-logo-tarjeta"
+                      />
+                    </div>
+                    <div>
+                      <p class="universidad-nombre">UVM</p>
+                      <p class="etiqueta-pequena texto-atenuado">
+                        Proximamente disponible
+                      </p>
+                    </div>
+                  </div>
+                  <p class="universidad-desc">
+                    Informacion en preparacion. Proximamente podras consultar el
+                    plan de estudios y enlace oficial.
+                  </p>
+                  <div class="universidad-acciones">
+                    <span class="boton-universidad boton-deshabilitado"
+                      >Proximamente</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- /// PANEL PLAN: muestra el plan academico de la universidad seleccionada, se llena dinamicamente con JS -->
+          <div id="panelPlan" class="oculto">
+            <div class="barra-navegacion-plan">
+              <button id="botonVolverDashboard" class="boton-regresar">
+                ← Volver al inicio
+              </button>
+            </div>
+            <section class="encabezado-plan">
+              <div class="logo-plan-contenedor">
+                <img
+                  id="planLogo"
+                  src=""
+                  alt="Logo universidad"
+                  class="img-logo-plan"
+                />
+              </div>
+              <div class="encabezado-plan-texto">
+                <p class="etiqueta-pequena texto-azul" id="planEtiqueta">
+                  PLAN DE ESTUDIOS
+                </p>
+                <h1 class="titulo-plan" id="planTitulo">—</h1>
+                <p class="subtitulo-plan" id="planSubtitulo">—</p>
+                <p class="texto-atenuado desc-plan" id="planDesc">—</p>
+                <div class="etiquetas-plan" id="planEtiquetas"></div>
+              </div>
+              <div class="enlace-oficial-bloque">
+                <a
+                  id="planEnlaceOficial"
+                  href="#"
+                  target="_blank"
+                  class="boton-oficial"
+                  >Visitar sitio oficial →</a
+                >
+              </div>
+            </section>
+            <section class="seccion-campus">
+              <p class="etiqueta-seccion">CAMPUS</p>
+              <div class="contenedor-foto-campus">
+                <img
+                  id="planFotoCampus"
+                  src=""
+                  alt="Campus"
+                  class="foto-campus"
+                />
+              </div>
+            </section>
+            <section class="grid-semestres">
+              <p class="etiqueta-seccion" id="planEtiquetaMapa">
+                MAPA CURRICULAR
+              </p>
+              <!-- /// CONTENEDORES DINAMICOS: JS inyecta los bloques de semestres y modulos aqui -->
+              <div id="planContenidoSemestres"></div>
+              <div id="planNotaModulos"></div>
+            </section>
+          </div>
+
+          <!-- /// PANEL GESTOR: administracion de usuarios con localStorage, validacion y Fetch API -->
+          <div id="panelGestor" class="oculto">
+            <div class="barra-navegacion-plan">
+              <button id="botonVolverDesdeGestor" class="boton-regresar">
+                ← Volver al inicio
+              </button>
+            </div>
+            <section class="encabezado-gestor">
+              <p class="etiqueta-pequena texto-azul">ADMINISTRACION</p>
+              <h2 class="titulo-plan">Gestor de Usuarios</h2>
+              <p
+                class="texto-atenuado"
+                style="font-size: 0.85rem; margin-top: 0.4rem"
+              >
+                Registra, visualiza y elimina usuarios del sistema. Los datos se
+                guardan en tu navegador.
+              </p>
+            </section>
+
+            <div class="contenedor-gestor">
+              <!-- /// FORMULARIO GESTOR: registra nuevos usuarios con validacion de seguridad -->
+              <section class="registro-box">
+                <h3 class="titulo-gestor-seccion">Nuevo Registro</h3>
+                <div class="linea-acento mb-lg"></div>
+                <form id="formularioGestor" novalidate>
+                  <div class="grupo-campo">
+                    <label for="gestorNombre" class="etiqueta-campo"
+                      >NOMBRE DE USUARIO</label
+                    >
+                    <div class="envoltura-input envoltura-sugerir">
+                      <input
+                        type="text"
+                        id="gestorNombre"
+                        class="campo-input"
+                        placeholder="Minimo 4 caracteres"
+                        autocomplete="off"
+                      />
+                      <!-- /// BOTON SUGERIR GESTOR: obtiene un nombre de usuario desde la API JSONPlaceholder -->
+                      <button
+                        type="button"
+                        id="botonSugerirGestor"
+                        class="boton-sugerir"
+                      >
+                        <span id="textoSugerirGestor">Sugerir</span>
+                      </button>
+                    </div>
+                    <!-- /// PISTA DE CAMPO: muestra validacion en tiempo real mientras el usuario escribe -->
+                    <p class="pista-campo" id="pistaGestorNombre"></p>
+                  </div>
+                  <div class="grupo-campo">
+                    <label for="gestorContrasena" class="etiqueta-campo"
+                      >CONTRASENA</label
+                    >
+                    <input
+                      type="text"
+                      id="gestorContrasena"
+                      class="campo-input sin-icono"
+                      placeholder="Min. 1 mayuscula y 1 numero"
+                      autocomplete="off"
+                    />
+                    <p class="pista-campo" id="pistaGestorContrasena"></p>
+                  </div>
+                  <div id="mensajeGestor" class="mensaje oculto"></div>
+                  <button type="submit" class="boton-primario">
+                    <span>REGISTRAR USUARIO</span>
+                    <span class="flecha-boton">→</span>
+                  </button>
+                </form>
+              </section>
+
+              <!-- /// VISOR DE DATOS: lista los usuarios guardados en localStorage con opcion de eliminar -->
+              <section class="visor-datos">
+                <div class="visor-cabecera">
+                  <h3 class="titulo-gestor-seccion">Usuarios Registrados</h3>
+                  <span id="contadorUsuarios" class="etiqueta-dato">
+                    <span class="texto-azul" id="numeroUsuarios">0</span>
+                    registros
+                  </span>
+                </div>
+                <div class="linea-acento mb-lg"></div>
+                <ul id="listaUsuariosGestor" class="lista-usuarios-gestor"></ul>
+                <p
+                  id="mensajeListaVacia"
+                  class="texto-atenuado texto-lista-vacia"
+                >
+                  No hay usuarios registrados aun.
+                </p>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="pie-pagina">
+        <div class="container pie-interior">
+          <p class="texto-atenuado etiqueta-pequena">
+            © 2026 Portal Academico — Ingenieria Web
+          </p>
+          <p class="texto-atenuado etiqueta-pequena">
+            Sesion activa: <span id="usuarioPie">—</span>
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
+/// USUARIOS DEL SISTEMA: lista de credenciales validas para iniciar sesion en el portal
+const USUARIOS_SISTEMA = [
+  {
+    usuario: "alumno_2026",
+    contrasena: "ingenieria",
+    nombre: "Alumno Web 2026",
+  },
+];
+
+/// CLAVE DE ALMACENAMIENTO: nombre de la llave usada para guardar usuarios en localStorage
+const CLAVE_STORAGE = "db_usuarios";
+
+/// CONSTANTES DE VALIDACION: limites y patrones que definen si un dato es aceptable
+const LONGITUD_MINIMA_USUARIO = 4;
+const LONGITUD_MINIMA_NOMBRE = 3;
+const EDAD_MINIMA = 14;
+const EDAD_MAXIMA = 99;
+const PATRON_CONTRASENA = /^(?=.*[A-Z])(?=.*\d).+$/;
+const PATRON_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/// VARIABLES DE ESTADO: guardan informacion que cambia durante el uso de la aplicacion
+var intervaloReloj = null;
+var intervaloMensajeReg = null;
+var usuarioActivo = null;
+
+/// DATOS DE PLANES ACADEMICOS: toda la informacion de cada universidad guardada como objeto
+/// cuando el usuario selecciona una universidad, JS lee este objeto y construye la vista dinamicamente
+const DATOS_PLANES = {
+  univermilenium: {
+    logo: "Univer_Logo.png",
+    titulo: "UniverMilenium",
+    subtitulo: "Ingenieria en Sistemas Computacionales",
+    desc: "Formacion orientada al desarrollo tecnologico practico. Modalidad cuatrimestral con enfoque en competencias digitales del entorno laboral actual.",
+    etiquetas: [
+      { valor: "9", texto: "Cuatrimestres" },
+      { valor: "RVOE SEP", texto: "Oficial" },
+      { valor: "Campus", texto: "Cuautitlan" },
+    ],
+    enlace:
+      "https://www.univermilenium.edu.mx/licenciatura-en-ingenieria-en-sistemas-computacionales/",
+    campus: "Campus_Cuatitlan.jpeg",
+    etiquetaMapa: "MAPA CURRICULAR",
+    semestres: [
+      {
+        num: "01",
+        titulo: "Primer Cuatrimestre — Fundamentos",
+        materias: [
+          "Introduccion a la Ingenieria en Sistemas",
+          "Fundamentos de Programacion",
+          "Matematicas para Computacion I",
+          "Comunicacion Oral y Escrita",
+          "Introduccion a las Redes",
+        ],
+      },
+      {
+        num: "02",
+        titulo: "Segundo Cuatrimestre — Desarrollo Basico",
+        materias: [
+          "Programacion Orientada a Objetos",
+          "Matematicas para Computacion II",
+          "Sistemas Operativos I",
+          "Arquitectura de Computadoras",
+          "Ingles Tecnico I",
+        ],
+      },
+      {
+        num: "03",
+        titulo: "Tercer Cuatrimestre — Estructuras y Datos",
+        materias: [
+          "Estructuras de Datos",
+          "Bases de Datos I",
+          "Redes de Computadoras",
+          "Sistemas Operativos II",
+          "Ingles Tecnico II",
+        ],
+      },
+      {
+        num: "04",
+        titulo: "Cuarto Cuatrimestre — Aplicaciones",
+        materias: [
+          "Bases de Datos II",
+          "Diseno y Programacion Web",
+          "Algoritmos y Complejidad",
+          "Administracion de Redes",
+          "Probabilidad y Estadistica",
+        ],
+      },
+      {
+        num: "05",
+        titulo: "Quinto Cuatrimestre — Ingenieria de Software",
+        materias: [
+          "Ingenieria de Software I",
+          "Desarrollo de Aplicaciones Moviles",
+          "Seguridad Informatica",
+          "Infraestructura de TI",
+          "Gestion Empresarial",
+        ],
+      },
+      {
+        num: "06",
+        titulo: "Sexto Cuatrimestre — Integracion",
+        materias: [
+          "Ingenieria de Software II",
+          "Inteligencia Artificial Aplicada",
+          "Protocolos de Enrutamiento",
+          "Formulacion de Proyectos",
+          "Optativa I",
+        ],
+      },
+      {
+        num: "07",
+        titulo: "Septimo Cuatrimestre — Especializacion",
+        materias: [
+          "Sistemas Distribuidos",
+          "Desarrollo en la Nube",
+          "Optativa II",
+          "Liderazgo y Equipos de Trabajo",
+          "Residencia Profesional I",
+        ],
+      },
+      {
+        num: "08",
+        titulo: "Octavo Cuatrimestre — Proyecto Integrador",
+        materias: [
+          "Administracion de Proyectos TI",
+          "Optativa III",
+          "Etica y Responsabilidad Profesional",
+          "Residencia Profesional II",
+          "Seminario de Titulacion I",
+        ],
+      },
+      {
+        num: "09",
+        titulo: "Noveno Cuatrimestre — Titulacion",
+        materias: [
+          "Seminario de Titulacion II",
+          "Proyecto Terminal",
+          "Servicio Social",
+          "Evaluacion de Competencias",
+        ],
+      },
+    ],
+  },
+  ipn: {
+    logo: "IPN_Logo.png",
+    titulo: "IPN — ESCOM",
+    subtitulo: "Ingenieria en Sistemas Computacionales (Plan 2020)",
+    desc: "Formacion de alto nivel cientifico y tecnologico en desarrollo de software y hardware. Escuela Superior de Computo del Instituto Politecnico Nacional.",
+    etiquetas: [
+      { valor: "9", texto: "Semestres" },
+      { valor: "387", texto: "Creditos" },
+      { valor: "9", texto: "Opciones de titulacion" },
+    ],
+    enlace: "https://www.ipn.mx",
+    campus: "Campus_IPN.jpeg",
+    etiquetaMapa: "MAPA CURRICULAR — PLAN 2020",
+    semestres: [
+      {
+        num: "01",
+        titulo: "Semestre 1 — Bases Computacionales y Cientificas",
+        materias: [
+          "Fundamentos de Programacion",
+          "Matematicas Discretas",
+          "Calculo",
+          "Mecanica y Electromagnetismo",
+          "Comunicacion Oral y Escrita",
+        ],
+      },
+      {
+        num: "02",
+        titulo: "Semestre 2 — Programacion y Matematicas",
+        materias: [
+          "Algoritmos y Estructuras de Datos",
+          "Calculo Aplicado",
+          "Algebra Lineal",
+          "Fundamentos de Diseno Digital",
+          "Ingenieria, Etica y Sociedad",
+        ],
+      },
+      {
+        num: "03",
+        titulo: "Semestre 3 — Sistemas y Algoritmos",
+        materias: [
+          "Analisis y Diseno de Algoritmos",
+          "Ecuaciones Diferenciales",
+          "Circuitos Electricos",
+          "Bases de Datos",
+          "Analisis y Diseno de Sistemas",
+        ],
+      },
+      {
+        num: "04",
+        titulo: "Semestre 4 — Sistemas Operativos y Redes",
+        materias: [
+          "Teoria de la Computacion",
+          "Sistemas Operativos",
+          "Redes de Computadoras",
+          "Matematicas Avanzadas para la Ingenieria",
+          "Electronica Analogica",
+        ],
+      },
+      {
+        num: "05",
+        titulo: "Semestre 5 — Ingenieria de Software y Redes",
+        materias: [
+          "Compiladores",
+          "Ingenieria de Software",
+          "Aplicaciones para Comunicaciones en Red",
+          "Probabilidad y Estadistica",
+          "Arquitectura de Computadoras",
+        ],
+      },
+      {
+        num: "06",
+        titulo: "Semestre 6 — Sistemas Avanzados",
+        materias: [
+          "Inteligencia Artificial",
+          "Sistemas Distribuidos",
+          "Administracion de Servicios en Red",
+          "Instrumentacion y Control",
+          "Metodos Cuantitativos para la Toma de Decisiones",
+        ],
+      },
+      {
+        num: "07",
+        titulo: "Semestre 7 — Desarrollo y Gestion",
+        materias: [
+          "Paradigmas de Programacion",
+          "Desarrollo de Aplicaciones Moviles Nativas",
+          "Tecnologias para Desarrollo de Aplicaciones Web",
+          "Gestion Empresarial",
+          "Fundamentos Economicos",
+        ],
+      },
+      {
+        num: "08",
+        titulo: "Semestre 8 — Trabajo Terminal",
+        materias: [
+          "Trabajo Terminal I",
+          "Formulacion y Evaluacion de Proyectos Informaticos",
+          "Finanzas Empresariales",
+          "Optativa A1",
+          "Optativa B1",
+        ],
+      },
+      {
+        num: "09",
+        titulo: "Semestre 9 — Titulacion y Estancia",
+        materias: [
+          "Trabajo Terminal II",
+          "Estancia Profesional",
+          "Liderazgo Personal",
+          "Desarrollo de Habilidades Sociales para la Alta Direccion",
+          "Optativa A2 / B2",
+        ],
+      },
+    ],
+  },
+  unam: {
+    logo: "UNAM_Logo.png",
+    titulo: "UNAM — Facultad de Ingenieria",
+    subtitulo: "Ingenieria en Computacion",
+    desc: "Una de las ingenierias mas completas de Mexico. Combina matematicas, fisica, hardware y software con modulos terminales de especializacion.",
+    etiquetas: [
+      { valor: "9", texto: "Semestres" },
+      { valor: "408", texto: "Creditos" },
+      { valor: "6", texto: "Modulos terminales" },
+    ],
+    enlace: "https://oferta.unam.mx/ingenieria-en-computacion.html",
+    campus: "Campus_UNAM.jpg",
+    etiquetaMapa: "MAPA CURRICULAR — FACULTAD DE INGENIERIA",
+    semestres: [
+      {
+        num: "01",
+        titulo: "Semestre 1 — Ciencias Basicas",
+        materias: [
+          "Algebra",
+          "Calculo Diferencial",
+          "Geometria Analitica",
+          "Quimica y Estructura de Materiales",
+          "Cultura y Comunicacion",
+        ],
+      },
+      {
+        num: "02",
+        titulo: "Semestre 2 — Matematicas e Introduccion",
+        materias: [
+          "Algebra Lineal",
+          "Calculo Integral",
+          "Estatica",
+          "Computacion para Ingenieros",
+          "Introduccion a la Economia",
+        ],
+      },
+      {
+        num: "03",
+        titulo: "Semestre 3 — Fisica y Programacion",
+        materias: [
+          "Ecuaciones Diferenciales",
+          "Calculo Vectorial",
+          "Cinematica y Dinamica",
+          "Principios de Termodinamica y Electromagnetismo",
+          "Programacion Avanzada y Metodos Numericos",
+        ],
+      },
+      {
+        num: "04",
+        titulo: "Semestre 4 — Algoritmos y Sistemas",
+        materias: [
+          "Probabilidad y Estadistica",
+          "Algoritmos y Estructuras de Datos",
+          "Estructura y Programacion de Computadoras",
+          "Analisis de Sistemas y Senales",
+          "Literatura Hispanoamericana Contemporanea",
+        ],
+      },
+      {
+        num: "05",
+        titulo: "Semestre 5 — Software y Hardware",
+        materias: [
+          "Ingenieria de Software",
+          "Estructuras Discretas",
+          "Sistemas Operativos",
+          "Circuitos Electricos",
+          "Diseno de Sistemas Digitales",
+        ],
+      },
+      {
+        num: "06",
+        titulo: "Semestre 6 — Redes y Electronica",
+        materias: [
+          "Lenguajes de Programacion",
+          "Lenguajes Formales y Automatas",
+          "Dispositivos y Circuitos Electronicos",
+          "Sistemas de Comunicaciones",
+          "Etica Profesional",
+        ],
+      },
+      {
+        num: "07",
+        titulo: "Semestre 7 — Bases de Datos y Compiladores",
+        materias: [
+          "Bases de Datos",
+          "Compiladores",
+          "Administracion de Proyectos de Software",
+          "Redes de Datos",
+          "Arquitectura de Computadoras",
+        ],
+      },
+      {
+        num: "08",
+        titulo: "Semestre 8 — Sistemas Avanzados",
+        materias: [
+          "Computacion Grafica",
+          "Sistemas de Control",
+          "Administracion de Redes",
+          "Dispositivos de Almacenamiento y E/S",
+          "Materia del Modulo Terminal Seleccionado",
+        ],
+      },
+      {
+        num: "09",
+        titulo: "Semestre 9 — Modulo de Salida y Titulacion",
+        materias: [
+          "Recursos y Necesidades de Mexico",
+          "Materias del Modulo Terminal (3 optativas segun especialidad)",
+          "Optativa de Competencias Profesionales",
+          "Seminario de Titulacion",
+        ],
+      },
+    ],
+    modulosTerminales: [
+      "Ingenieria de Hardware",
+      "Sistemas Inteligentes y Computacion Grafica",
+      "Redes y Seguridad",
+      "Ingenieria de Software",
+      "Bases de Datos",
+      "Ingenieria Biomedica",
+    ],
+  },
+};
+
+/// REFERENCIAS AL DOM: conexion entre JS y los elementos HTML que se manipularan durante la ejecucion
+const vistaLogin = document.getElementById("vistaLogin");
+const vistaRegistro = document.getElementById("vistaRegistro");
+const vistaDashboard = document.getElementById("vistaDashboard");
+
+const formularioLogin = document.getElementById("formularioLogin");
+const campoUsuario = document.getElementById("usuario");
+const campoContrasena = document.getElementById("contrasena");
+const mensajeAcceso = document.getElementById("mensajeAcceso");
+const envolturaBarra = document.getElementById("envolturaBarra");
+const rellenoBarra = document.getElementById("rellenoBarra");
+const botonAcceder = document.getElementById("botonAcceder");
+const textoBoton = document.getElementById("textoBoton");
+const alternarContrasena = document.getElementById("alternarContrasena");
+
+const formularioRegistro = document.getElementById("formularioRegistro");
+const campoNombre = document.getElementById("regNombre");
+const campoEdad = document.getElementById("regEdad");
+const campoCorreo = document.getElementById("regCorreo");
+const campoCarrera1 = document.getElementById("regCarrera1");
+const campoCarrera2 = document.getElementById("regCarrera2");
+const mensajeRegistro = document.getElementById("mensajeRegistro");
+const botonSugerir = document.getElementById("botonSugerir");
+const textoSugerir = document.getElementById("textoSugerir");
+const mensajeRegresarRegistro = document.getElementById(
+  "mensajeRegresarRegistro",
+);
+const botonRegresarRegistro = document.getElementById("botonRegresarRegistro");
+
+const botonCerrarSesion = document.getElementById("botonCerrarSesion");
+const nombreDashboard = document.getElementById("nombreDashboard");
+const horaDashboard = document.getElementById("horaDashboard");
+const nombreInsignia = document.getElementById("nombreInsignia");
+const usuarioPie = document.getElementById("usuarioPie");
+const relojHeader = document.getElementById("relojHeader");
+const botonMenuMovil = document.getElementById("botonMenuMovil");
+const menuLateral = document.getElementById("menuLateral");
+const fondoMenuMovil = document.getElementById("fondoMenuMovil");
+
+const panelDashboard = document.getElementById("panelDashboard");
+const panelPlan = document.getElementById("panelPlan");
+const panelGestor = document.getElementById("panelGestor");
+const botonVolverDashboard = document.getElementById("botonVolverDashboard");
+const botonVolverDesdeGestor = document.getElementById(
+  "botonVolverDesdeGestor",
+);
+const itemGestor = document.getElementById("itemGestor");
+
+const formularioGestor = document.getElementById("formularioGestor");
+const campoGestorNombre = document.getElementById("gestorNombre");
+const campoGestorContrasena = document.getElementById("gestorContrasena");
+const mensajeGestor = document.getElementById("mensajeGestor");
+const listaUsuariosGestor = document.getElementById("listaUsuariosGestor");
+const mensajeListaVacia = document.getElementById("mensajeListaVacia");
+const numeroUsuarios = document.getElementById("numeroUsuarios");
+const botonSugerirGestor = document.getElementById("botonSugerirGestor");
+const textoSugerirGestor = document.getElementById("textoSugerirGestor");
+const pistaGestorNombre = document.getElementById("pistaGestorNombre");
+const pistaGestorContrasena = document.getElementById("pistaGestorContrasena");
+
+/// MOSTRAR MENSAJE: muestra un bloque de retroalimentacion con color segun el tipo (exito, error, advertencia)
+function mostrarMensaje(contenedor, texto, tipo) {
+  contenedor.className = "mensaje " + tipo;
+  contenedor.textContent = texto;
+  contenedor.classList.remove("oculto");
+}
+
+/// OCULTAR MENSAJE: limpia y esconde cualquier bloque de retroalimentacion visible
+function ocultarMensaje(contenedor) {
+  contenedor.className = "mensaje oculto";
+}
+
+/// MARCAR INVALIDO: resalta un campo en rojo y lo limpia automaticamente al escribir
+function marcarInvalido(campo) {
+  campo.classList.add("invalido");
+  campo.addEventListener(
+    "input",
+    function () {
+      campo.classList.remove("invalido");
+    },
+    { once: true },
+  );
+}
+
+/// SIMULAR CARGA: anima la barra de progreso para dar sensacion de procesamiento al usuario
+function simularCarga() {
+  return new Promise(function (resolve) {
+    envolturaBarra.classList.remove("oculto");
+    rellenoBarra.style.width = "0%";
+    setTimeout(function () {
+      rellenoBarra.style.width = "85%";
+    }, 30);
+    setTimeout(function () {
+      rellenoBarra.style.width = "100%";
+      setTimeout(function () {
+        envolturaBarra.classList.add("oculto");
+        rellenoBarra.style.width = "0%";
+        resolve();
+      }, 300);
+    }, 950);
+  });
+}
+
+/// RELOJ EN TIEMPO REAL: actualiza el header del dashboard con la fecha y hora actual cada segundo
+function actualizarReloj() {
+  var ahora = new Date();
+  var fecha = ahora.toLocaleDateString("es-MX", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+  var hora = ahora.toLocaleTimeString("es-MX", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+  relojHeader.textContent = fecha + "  " + hora;
+}
+
+function iniciarReloj() {
+  actualizarReloj();
+  intervaloReloj = setInterval(actualizarReloj, 1000);
+}
+
+function detenerReloj() {
+  if (intervaloReloj !== null) {
+    clearInterval(intervaloReloj);
+    intervaloReloj = null;
+  }
+}
+
+/// SINCRONIZAR SELECTORES: impide que el usuario elija la misma carrera en ambos campos
+function sincronizarSelectCarreras() {
+  var valorC1 = campoCarrera1.value;
+  var valorC2 = campoCarrera2.value;
+  Array.from(campoCarrera2.options).forEach(function (opcion) {
+    opcion.disabled = opcion.value !== "" && opcion.value === valorC1;
+  });
+  Array.from(campoCarrera1.options).forEach(function (opcion) {
+    opcion.disabled = opcion.value !== "" && opcion.value === valorC2;
+  });
+  if (campoCarrera2.value === valorC1 && valorC1 !== "")
+    campoCarrera2.value = "";
+  if (campoCarrera1.value === valorC2 && valorC2 !== "")
+    campoCarrera1.value = "";
+}
+
+/// NAVEGACION ENTRE VISTAS: cambia que vista principal es visible (login, registro o dashboard)
+function mostrarVistaRegistro() {
+  vistaLogin.classList.add("oculto");
+  vistaRegistro.classList.remove("oculto");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function mostrarDashboard(registro) {
+  var hora = new Date().toLocaleTimeString("es-MX", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  nombreDashboard.textContent = registro.nombre;
+  horaDashboard.textContent = hora;
+  nombreInsignia.textContent = registro.usuario;
+  usuarioPie.textContent = registro.usuario;
+  vistaRegistro.classList.add("oculto");
+  vistaDashboard.classList.remove("oculto");
+  vistaDashboard.classList.add("visible");
+  mostrarPanel("dashboard");
+  iniciarReloj();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/// CERRAR SESION: resetea toda la aplicacion y regresa al login limpiando formularios y estado
+function cerrarSesion() {
+  detenerReloj();
+  formularioLogin.reset();
+  formularioRegistro.reset();
+  sincronizarSelectCarreras();
+  ocultarMensaje(mensajeAcceso);
+  ocultarMensaje(mensajeRegistro);
+  ocultarMensaje(mensajeRegresarRegistro);
+  campoUsuario.classList.remove("invalido");
+  campoContrasena.classList.remove("invalido");
+  botonAcceder.disabled = false;
+  textoBoton.textContent = "ACCEDER AL PORTAL";
+  cerrarMenuMovil();
+  usuarioActivo = null;
+  vistaDashboard.classList.add("oculto");
+  vistaDashboard.classList.remove("visible");
+  vistaRegistro.classList.add("oculto");
+  vistaLogin.classList.remove("oculto");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/// MENU MOVIL: abre y cierra el menu lateral en pantallas pequenas
+function abrirMenuMovil() {
+  menuLateral.classList.add("abierto");
+  fondoMenuMovil.style.display = "block";
+}
+
+function cerrarMenuMovil() {
+  menuLateral.classList.remove("abierto");
+  fondoMenuMovil.style.display = "none";
+}
+
+/// SISTEMA DE PANELES: controla que seccion del dashboard es visible sin recargar la pagina
+/// este patron es la base de una SPA (Single Page Application)
+function mostrarPanel(nombre) {
+  panelDashboard.classList.add("oculto");
+  panelPlan.classList.add("oculto");
+  panelGestor.classList.add("oculto");
+  if (nombre === "dashboard") panelDashboard.classList.remove("oculto");
+  if (nombre === "plan") panelPlan.classList.remove("oculto");
+  if (nombre === "gestor") panelGestor.classList.remove("oculto");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/// ITEM ACTIVO EN MENU: resalta visualmente el elemento del menu que corresponde a la seccion actual
+function actualizarItemActivo(idSeleccionado) {
+  var items = document.querySelectorAll(".item-universidad");
+  items.forEach(function (item) {
+    item.classList.remove("activo");
+    if (
+      idSeleccionado !== "" &&
+      item.getAttribute("data-id") === idSeleccionado
+    ) {
+      item.classList.add("activo");
+    }
+  });
+}
+
+/// CONSTRUIR HTML DE SEMESTRES: genera el bloque visual de cada semestre a partir del objeto de datos
+/// es un ejemplo de separacion entre datos y presentacion, buena practica en desarrollo real
+function construirSemestres(semestres) {
+  return semestres
+    .map(function (sem) {
+      var items = sem.materias
+        .map(function (m) {
+          return "<li>" + m + "</li>";
+        })
+        .join("");
+      return (
+        '<div class="semestre-bloque">' +
+        '<div class="semestre-numero"><span class="texto-azul">' +
+        sem.num +
+        "</span></div>" +
+        '<div class="semestre-materias">' +
+        '<p class="semestre-titulo">' +
+        sem.titulo +
+        "</p>" +
+        '<ul class="lista-materias">' +
+        items +
+        "</ul>" +
+        "</div>" +
+        "</div>"
+      );
+    })
+    .join("");
+}
+
+/// ABRIR PLAN ACADEMICO: lee el objeto DATOS_PLANES, inyecta el contenido en el panelPlan y lo muestra
+/// este es el mecanismo que reemplaza la navegacion a paginas separadas (IPN.html, UNAM.html, etc.)
+function abrirPlanUniversidad(idPlan) {
+  var datos = DATOS_PLANES[idPlan];
+  if (!datos) return;
+
+  document.getElementById("planLogo").src = datos.logo;
+  document.getElementById("planLogo").alt = datos.titulo;
+  document.getElementById("planEtiqueta").textContent =
+    "PLAN DE ESTUDIOS — MIA";
+  document.getElementById("planTitulo").textContent = datos.titulo;
+  document.getElementById("planSubtitulo").textContent = datos.subtitulo;
+  document.getElementById("planDesc").textContent = datos.desc;
+  document.getElementById("planEnlaceOficial").href = datos.enlace;
+  document.getElementById("planFotoCampus").src = datos.campus;
+  document.getElementById("planFotoCampus").alt = "Campus " + datos.titulo;
+  document.getElementById("planEtiquetaMapa").textContent = datos.etiquetaMapa;
+
+  var contenedorEtiquetas = document.getElementById("planEtiquetas");
+  contenedorEtiquetas.innerHTML = datos.etiquetas
+    .map(function (e) {
+      return (
+        '<span class="etiqueta-dato"><span class="texto-azul">' +
+        e.valor +
+        "</span> " +
+        e.texto +
+        "</span>"
+      );
+    })
+    .join("");
+
+  document.getElementById("planContenidoSemestres").innerHTML =
+    construirSemestres(datos.semestres);
+
+  var contenedorModulos = document.getElementById("planNotaModulos");
+  if (datos.modulosTerminales) {
+    var items = datos.modulosTerminales
+      .map(function (m) {
+        return '<span class="modulo-item">' + m + "</span>";
+      })
+      .join("");
+    contenedorModulos.innerHTML =
+      '<div class="nota-modulos">' +
+      '<p class="etiqueta-pequena texto-azul">MODULOS TERMINALES DISPONIBLES</p>' +
+      '<div class="grid-modulos">' +
+      items +
+      "</div>" +
+      "</div>";
+  } else {
+    contenedorModulos.innerHTML = "";
+  }
+
+  actualizarItemActivo(idPlan);
+  mostrarPanel("plan");
+  cerrarMenuMovil();
+}
+
+/// FETCH API — SUGERENCIA DE NOMBRE: consume la API publica JSONPlaceholder para obtener un usuario aleatorio
+/// implementa estados de carga, manejo de errores con catch y restauracion del boton con finally
+function obtenerSugerencia(
+  campoObjetivo,
+  boton,
+  textoBotonSpan,
+  contenedorMensaje,
+) {
+  var textoOriginal = textoBotonSpan.textContent;
+  textoBotonSpan.textContent = "Buscando...";
+  boton.disabled = true;
+
+  var idAleatorio = Math.floor(Math.random() * 10) + 1;
+
+  fetch("https://jsonplaceholder.typicode.com/users/" + idAleatorio)
+    .then(function (respuesta) {
+      if (!respuesta.ok) throw new Error("Servidor no disponible");
+      return respuesta.json();
+    })
+    .then(function (datos) {
+      campoObjetivo.value = datos.username.toLowerCase();
+      campoObjetivo.classList.remove("invalido");
+    })
+    .catch(function (error) {
+      mostrarMensaje(
+        contenedorMensaje,
+        "Error de conexion: " + error.message,
+        "error",
+      );
+    })
+    .finally(function () {
+      textoBotonSpan.textContent = textoOriginal;
+      boton.disabled = false;
+    });
+}
+
+/// FUNCIONES DE LOCALSTORAGE: leen, guardan y eliminan usuarios del almacenamiento del navegador
+/// usan JSON.stringify y JSON.parse para convertir entre objeto JS y texto plano
+function obtenerUsuariosStorage() {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || [];
+  } catch (e) {
+    localStorage.removeItem(CLAVE_STORAGE);
+    return [];
+  }
+}
+
+function guardarUsuariosStorage(lista) {
+  localStorage.setItem(CLAVE_STORAGE, JSON.stringify(lista));
+}
+
+/// AGREGAR USUARIO: crea un objeto con ID unico (Date.now) y lo anade al arreglo en localStorage
+function agregarUsuarioStorage(nombre, contrasena) {
+  var lista = obtenerUsuariosStorage();
+  var nuevo = {
+    id: Date.now(),
+    nombre: nombre,
+    contrasena: contrasena,
+    origen: "Manual",
+  };
+  lista.push(nuevo);
+  guardarUsuariosStorage(lista);
+}
+
+/// ELIMINAR USUARIO: filtra el arreglo para quitar el usuario con el ID indicado y guarda el resultado
+function eliminarUsuarioStorage(id) {
+  var lista = obtenerUsuariosStorage().filter(function (u) {
+    return u.id !== id;
+  });
+  guardarUsuariosStorage(lista);
+}
+
+/// ACTUALIZAR LISTA UI: lee localStorage y renderiza la lista visual de usuarios con su boton de eliminar
+function actualizarListaUI() {
+  var lista = obtenerUsuariosStorage();
+  numeroUsuarios.textContent = lista.length;
+
+  if (lista.length === 0) {
+    listaUsuariosGestor.innerHTML = "";
+    mensajeListaVacia.classList.remove("oculto");
+    return;
+  }
+
+  mensajeListaVacia.classList.add("oculto");
+  listaUsuariosGestor.innerHTML = lista
+    .map(function (u) {
+      return (
+        '<li class="item-usuario-gestor">' +
+        '<div class="info-usuario-gestor">' +
+        '<span class="nombre-usuario-gestor">' +
+        u.nombre +
+        "</span>" +
+        '<span class="id-usuario-gestor etiqueta-pequena texto-atenuado">ID: ' +
+        u.id +
+        "</span>" +
+        "</div>" +
+        '<button class="boton-eliminar-usuario" data-id="' +
+        u.id +
+        '">Eliminar</button>' +
+        "</li>"
+      );
+    })
+    .join("");
+
+  var botonesEliminar = listaUsuariosGestor.querySelectorAll(
+    ".boton-eliminar-usuario",
+  );
+  botonesEliminar.forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      var id = parseInt(boton.getAttribute("data-id"), 10);
+      eliminarUsuarioStorage(id);
+      actualizarListaUI();
+    });
+  });
+}
+
+/// AUDITORIA DE STORAGE: verifica que los datos guardados tengan la estructura correcta
+/// si detecta datos corruptos los elimina para evitar errores en la aplicacion
+function realizarAuditoria() {
+  try {
+    var rawData = localStorage.getItem(CLAVE_STORAGE);
+    if (!rawData) return;
+    var db = JSON.parse(rawData);
+    if (!Array.isArray(db)) {
+      localStorage.removeItem(CLAVE_STORAGE);
+    }
+  } catch (e) {
+    localStorage.removeItem(CLAVE_STORAGE);
+  }
+}
+
+/// BUSCAR USUARIO: unica funcion de autenticacion que revisa AMBAS fuentes de credenciales
+/// primero busca en USUARIOS_SISTEMA (hardcodeados), luego en localStorage (registrados por el gestor)
+/// retorna siempre un objeto con la misma forma { usuario, nombre } para que el resto del flujo funcione igual
+function buscarUsuario(valorUsuario, valorContrasena) {
+  var enSistema = USUARIOS_SISTEMA.find(function (u) {
+    return u.usuario === valorUsuario && u.contrasena === valorContrasena;
+  });
+  if (enSistema) return enSistema;
+
+  var enStorage = obtenerUsuariosStorage().find(function (u) {
+    return u.nombre === valorUsuario && u.contrasena === valorContrasena;
+  });
+  if (enStorage) {
+    return {
+      usuario: enStorage.nombre,
+      nombre: enStorage.nombre,
+    };
+  }
+
+  return null;
+}
+
+/// CONFIGURAR EVENTOS: centraliza todos los addEventListener de la aplicacion
+/// separar eventos de logica es una buena practica llamada Clean Code
+function configurarEventos() {
+  /// ENVIO DEL LOGIN: valida credenciales, simula carga y decide si avanzar o mostrar error
+  formularioLogin.addEventListener("submit", async function (evento) {
+    evento.preventDefault();
+    ocultarMensaje(mensajeAcceso);
+
+    var valorUsuario = campoUsuario.value.trim();
+    var valorContrasena = campoContrasena.value.trim();
+
+    if (valorUsuario === "" || valorContrasena === "") {
+      if (valorUsuario === "") marcarInvalido(campoUsuario);
+      if (valorContrasena === "") marcarInvalido(campoContrasena);
+      mostrarMensaje(
+        mensajeAcceso,
+        "Todos los campos son obligatorios.",
+        "advertencia",
+      );
+      return;
+    }
+
+    if (valorUsuario.length < LONGITUD_MINIMA_USUARIO) {
+      marcarInvalido(campoUsuario);
+      mostrarMensaje(
+        mensajeAcceso,
+        "El usuario debe tener al menos " +
+          LONGITUD_MINIMA_USUARIO +
+          " caracteres.",
+        "advertencia",
+      );
+      return;
+    }
+
+    botonAcceder.disabled = true;
+    textoBoton.textContent = "VERIFICANDO...";
+    await simularCarga();
+
+    /// USA buscarUsuario EN VEZ DE USUARIOS_SISTEMA.find DIRECTAMENTE
+    /// esto es el unico cambio respecto al codigo anterior, corrige el bug de autenticacion
+    var registroEncontrado = buscarUsuario(valorUsuario, valorContrasena);
+
+    if (registroEncontrado) {
+      usuarioActivo = registroEncontrado;
+      mostrarMensaje(
+        mensajeAcceso,
+        "Acceso concedido. Cargando registro...",
+        "exito",
+      );
+      setTimeout(function () {
+        mostrarVistaRegistro();
+      }, 1000);
+    } else {
+      mostrarMensaje(
+        mensajeAcceso,
+        "Error de credenciales. Usuario o contrasena incorrectos.",
+        "error",
+      );
+      marcarInvalido(campoUsuario);
+      marcarInvalido(campoContrasena);
+      formularioLogin.classList.add("sacudir");
+      formularioLogin.addEventListener(
+        "animationend",
+        function () {
+          formularioLogin.classList.remove("sacudir");
+        },
+        { once: true },
+      );
+      botonAcceder.disabled = false;
+      textoBoton.textContent = "ACCEDER AL PORTAL";
+    }
+  });
+
+  /// ENVIO DEL REGISTRO: valida todos los campos del perfil y avanza al dashboard si todo es correcto
+  formularioRegistro.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    ocultarMensaje(mensajeRegistro);
+
+    var nombre = campoNombre.value.trim();
+    var edad = parseInt(campoEdad.value.trim(), 10);
+    var correo = campoCorreo.value.trim();
+    var carrera1 = campoCarrera1.value;
+    var carrera2 = campoCarrera2.value;
+    var hayError = false;
+
+    if (nombre.length < LONGITUD_MINIMA_NOMBRE) {
+      marcarInvalido(campoNombre);
+      hayError = true;
+    }
+    if (isNaN(edad) || edad < EDAD_MINIMA || edad > EDAD_MAXIMA) {
+      marcarInvalido(campoEdad);
+      hayError = true;
+    }
+    if (!PATRON_CORREO.test(correo)) {
+      marcarInvalido(campoCorreo);
+      hayError = true;
+    }
+    if (carrera1 === "") {
+      marcarInvalido(campoCarrera1);
+      hayError = true;
+    }
+    if (carrera2 === "") {
+      marcarInvalido(campoCarrera2);
+      hayError = true;
+    }
+
+    if (hayError) {
+      mostrarMensaje(
+        mensajeRegistro,
+        "Revisa los campos marcados en rojo antes de continuar.",
+        "advertencia",
+      );
+      return;
+    }
+
+    mostrarDashboard(usuarioActivo);
+  });
+
+  botonRegresarRegistro.addEventListener("click", function () {
+    if (intervaloMensajeReg !== null) clearTimeout(intervaloMensajeReg);
+    mensajeRegresarRegistro.className = "mensaje advertencia aviso-regresar";
+    mensajeRegresarRegistro.textContent =
+      "Para salir debes cerrar sesion desde el portal.";
+    mensajeRegresarRegistro.classList.remove("oculto");
+    intervaloMensajeReg = setTimeout(function () {
+      ocultarMensaje(mensajeRegresarRegistro);
+      intervaloMensajeReg = null;
+    }, 3500);
+  });
+
+  botonSugerir.addEventListener("click", function () {
+    obtenerSugerencia(campoNombre, botonSugerir, textoSugerir, mensajeRegistro);
+  });
+
+  botonCerrarSesion.addEventListener("click", cerrarSesion);
+
+  botonMenuMovil.addEventListener("click", function () {
+    if (menuLateral.classList.contains("abierto")) {
+      cerrarMenuMovil();
+    } else {
+      abrirMenuMovil();
+    }
+  });
+
+  fondoMenuMovil.addEventListener("click", cerrarMenuMovil);
+  campoCarrera1.addEventListener("change", sincronizarSelectCarreras);
+  campoCarrera2.addEventListener("change", sincronizarSelectCarreras);
+
+  alternarContrasena.addEventListener("click", function () {
+    var esContrasena = campoContrasena.type === "password";
+    campoContrasena.type = esContrasena ? "text" : "password";
+    document.getElementById("iconoOjo").innerHTML = esContrasena
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+  });
+
+  [campoUsuario, campoContrasena].forEach(function (campo) {
+    campo.addEventListener("input", function () {
+      if (!mensajeAcceso.classList.contains("oculto"))
+        ocultarMensaje(mensajeAcceso);
+    });
+  });
+
+  [campoNombre, campoEdad, campoCorreo, campoCarrera1, campoCarrera2].forEach(
+    function (campo) {
+      campo.addEventListener("input", function () {
+        if (!mensajeRegistro.classList.contains("oculto"))
+          ocultarMensaje(mensajeRegistro);
+      });
+    },
+  );
+
+  /// CLICKS EN MENU LATERAL: abre el plan de la universidad seleccionada
+  var itemsUniversidad = document.querySelectorAll(
+    ".item-universidad:not(.sin-funcion):not(#itemGestor)",
+  );
+  itemsUniversidad.forEach(function (item) {
+    item.addEventListener("click", function () {
+      var id = item.getAttribute("data-id");
+      abrirPlanUniversidad(id);
+    });
+  });
+
+  /// CLICKS EN BOTONES "PLAN ACADEMICO" DE LAS TARJETAS: abren el mismo panel de plan
+  var botonesPlan = document.querySelectorAll("[data-plan]");
+  botonesPlan.forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      abrirPlanUniversidad(boton.getAttribute("data-plan"));
+    });
+  });
+
+  /// BOTONES DE REGRESO: vuelven al panel principal sin recargar ni perder la sesion
+  botonVolverDashboard.addEventListener("click", function () {
+    actualizarItemActivo("");
+    mostrarPanel("dashboard");
+  });
+
+  botonVolverDesdeGestor.addEventListener("click", function () {
+    actualizarItemActivo("");
+    mostrarPanel("dashboard");
+  });
+
+  /// ACCESO AL GESTOR DE USUARIOS desde el menu lateral
+  itemGestor.addEventListener("click", function () {
+    actualizarItemActivo("gestorUsuarios");
+    actualizarListaUI();
+    mostrarPanel("gestor");
+    cerrarMenuMovil();
+  });
+
+  /// ENVIO DEL FORMULARIO GESTOR: valida nombre y contrasena con reglas de seguridad y guarda en localStorage
+  formularioGestor.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    ocultarMensaje(mensajeGestor);
+
+    var nombre = campoGestorNombre.value.trim();
+    var contrasena = campoGestorContrasena.value.trim();
+    var hayError = false;
+
+    if (nombre.length < LONGITUD_MINIMA_USUARIO) {
+      marcarInvalido(campoGestorNombre);
+      pistaGestorNombre.textContent =
+        "Minimo " + LONGITUD_MINIMA_USUARIO + " caracteres.";
+      pistaGestorNombre.className = "pista-campo pista-error";
+      hayError = true;
+    }
+
+    /// VALIDACION CON REGEX: verifica que la contrasena tenga al menos una mayuscula y un numero
+    if (!PATRON_CONTRASENA.test(contrasena)) {
+      marcarInvalido(campoGestorContrasena);
+      pistaGestorContrasena.textContent =
+        "Debe tener al menos una mayuscula y un numero.";
+      pistaGestorContrasena.className = "pista-campo pista-error";
+      hayError = true;
+    }
+
+    if (hayError) {
+      mostrarMensaje(
+        mensajeGestor,
+        "Corrige los campos marcados antes de continuar.",
+        "advertencia",
+      );
+      return;
+    }
+
+    agregarUsuarioStorage(nombre, contrasena);
+    actualizarListaUI();
+    formularioGestor.reset();
+    pistaGestorNombre.textContent = "";
+    pistaGestorNombre.className = "pista-campo";
+    pistaGestorContrasena.textContent = "";
+    pistaGestorContrasena.className = "pista-campo";
+    mostrarMensaje(mensajeGestor, "Usuario registrado correctamente.", "exito");
+    setTimeout(function () {
+      ocultarMensaje(mensajeGestor);
+    }, 3000);
+  });
+
+  botonSugerirGestor.addEventListener("click", function () {
+    obtenerSugerencia(
+      campoGestorNombre,
+      botonSugerirGestor,
+      textoSugerirGestor,
+      mensajeGestor,
+    );
+  });
+
+  /// VALIDACION EN TIEMPO REAL: muestra pistas visuales mientras el usuario escribe en el gestor
+  campoGestorNombre.addEventListener("input", function () {
+    var valor = campoGestorNombre.value.trim();
+    if (valor.length === 0) {
+      pistaGestorNombre.textContent = "";
+      pistaGestorNombre.className = "pista-campo";
+    } else if (valor.length < LONGITUD_MINIMA_USUARIO) {
+      pistaGestorNombre.textContent =
+        valor.length + " / " + LONGITUD_MINIMA_USUARIO + " caracteres minimos";
+      pistaGestorNombre.className = "pista-campo pista-advertencia";
+    } else {
+      pistaGestorNombre.textContent = "Nombre valido";
+      pistaGestorNombre.className = "pista-campo pista-exito";
+    }
+    if (!mensajeGestor.classList.contains("oculto"))
+      ocultarMensaje(mensajeGestor);
+  });
+
+  campoGestorContrasena.addEventListener("input", function () {
+    var valor = campoGestorContrasena.value;
+    if (valor.length === 0) {
+      pistaGestorContrasena.textContent = "";
+      pistaGestorContrasena.className = "pista-campo";
+    } else if (!PATRON_CONTRASENA.test(valor)) {
+      pistaGestorContrasena.textContent = "Falta: mayuscula y/o numero";
+      pistaGestorContrasena.className = "pista-campo pista-advertencia";
+    } else {
+      pistaGestorContrasena.textContent = "Contrasena valida";
+      pistaGestorContrasena.className = "pista-campo pista-exito";
+    }
+    if (!mensajeGestor.classList.contains("oculto"))
+      ocultarMensaje(mensajeGestor);
+  });
+}
+
+/// INICIAR APP: punto de entrada de toda la aplicacion, se ejecuta una sola vez al cargar la pagina
+/// verifica integridad del storage, carga datos previos y registra todos los eventos
+function iniciarApp() {
+  realizarAuditoria();
+  try {
+    actualizarListaUI();
+  } catch (error) {
+    localStorage.clear();
+  }
+  configurarEventos();
+}
+
+/// window.onload: garantiza que el HTML este completamente cargado antes de ejecutar cualquier JS
+window.onload = iniciarApp;
+
+## Getting Started
+
+Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+
+## Folder Structure
+
+The workspace contains two folders by default, where:
+
+- `src`: the folder to maintain sources
+- `lib`: the folder to maintain dependencies
+
+Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+
+> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+
+## Dependency Management
+
+The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+
+/* /// VARIABLES GLOBALES: colores, fuentes y medidas reutilizables en todo el proyecto */
+:root {
+  --azul: #1a6dff;
+  --azul-oscuro: #0f45aa;
+  --azul-brillo: rgba(26, 109, 255, 0.18);
+  --rojo: #c42040;
+  --rojo-brillo: rgba(196, 32, 64, 0.18);
+  --verde: #1aaa55;
+  --verde-brillo: rgba(26, 170, 85, 0.18);
+  --fondo: #0a0a0f;
+  --fondo-tarjeta: #16161e;
+  --fondo-panel: #1a1a24;
+  --fondo-input: #1c1c26;
+  --borde: #2e2e3e;
+  --blanco: #f0f0f8;
+  --atenuado: #5a5a78;
+  --gris: #8888aa;
+  --fuente: "Oswald", sans-serif;
+  --ancho-menu: 220px;
+}
+
+/* /// RESET GLOBAL: elimina margenes y paddings por defecto del navegador para partir de cero */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+/* /// BODY: establece el fondo oscuro con gradientes sutiles y la fuente base de toda la app */
+body {
+  font-family: var(--fuente);
+  font-weight: 300;
+  background: var(--fondo);
+  background-image:
+    radial-gradient(
+      ellipse 80% 60% at 20% 80%,
+      rgba(26, 109, 255, 0.07) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 80% 10%,
+      rgba(139, 26, 47, 0.08) 0%,
+      transparent 60%
+    );
+  color: var(--blanco);
+  min-height: 100vh;
+}
+
+/* /// CLASE OCULTO: mecanismo principal para mostrar y esconder vistas y paneles desde JS */
+.oculto {
+  display: none !important;
+}
+
+.texto-azul {
+  color: var(--azul);
+}
+.texto-rojo {
+  color: var(--rojo);
+  font-weight: 500;
+}
+.texto-atenuado {
+  color: var(--atenuado);
+}
+.mb-md {
+  margin-bottom: 0.8rem;
+}
+.mb-lg {
+  margin-bottom: 1.4rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.etiqueta-pequena {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.linea-acento {
+  height: 1px;
+  width: 75%;
+  background: linear-gradient(to right, var(--azul), transparent);
+}
+
+.separador-rojo {
+  width: 36px;
+  height: 2px;
+  background: var(--rojo);
+  margin: 1.2rem 0;
+}
+
+code {
+  font-family: "Courier New", monospace;
+  background: var(--fondo-panel);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  color: var(--blanco);
+}
+
+/* /// HEADER FIJO: barra superior que permanece visible al hacer scroll en todas las vistas */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  border-bottom: 1px solid var(--borde);
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* /// ANIMACION PULSO: efecto de latido en el icono del logo para dar vida a la interfaz */
+.icono-logo {
+  font-size: 1.3rem;
+  color: var(--azul);
+  animation: pulso 3s ease-in-out infinite;
+}
+
+.texto-logo {
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+}
+
+nav {
+  display: flex;
+  gap: 1.8rem;
+  align-items: center;
+}
+
+.enlace-nav {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--gris);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.enlace-nav:hover {
+  color: var(--blanco);
+}
+
+.boton-regresar {
+  font-family: var(--fuente);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gris);
+  background: transparent;
+  border: 1px solid var(--borde);
+  padding: 0.3rem 0.85rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.boton-regresar:hover {
+  color: var(--blanco);
+  border-color: var(--azul);
+  background: var(--azul-brillo);
+}
+
+/* /// AVISO FLOTANTE: notificacion que aparece fija debajo del header cuando el usuario intenta regresar */
+.aviso-regresar {
+  position: fixed;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  animation: revelar 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-dashboard {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.bloque-reloj-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  padding: 0.28rem 0.8rem;
+  border-radius: 3px;
+}
+
+.reloj-header {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--azul);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.separador-header {
+  color: var(--borde);
+  font-size: 0.7rem;
+}
+.insignia-usuario {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--gris);
+}
+
+.pie-pagina {
+  border-top: 1px solid var(--borde);
+  padding: 0.9rem 2rem;
+}
+.pie-interior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* /// CENTRO PRINCIPAL: contenedor que centra verticalmente las vistas de login y registro */
+.centro-principal {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 1.5rem 40px;
+}
+
+/* /// CAJA LOGIN: tarjeta de dos columnas que contiene el panel informativo y el formulario */
+.caja-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 860px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 60px var(--azul-brillo);
+  animation: revelar 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.panel-login {
+  background: var(--fondo-panel);
+  padding: 3rem 2rem;
+  border-right: 1px solid var(--borde);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-login::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--azul), transparent);
+}
+
+.panel-login::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--borde) 1px, transparent 1px),
+    linear-gradient(90deg, var(--borde) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.titulo-panel {
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  margin: 0.5rem 0 0.6rem;
+}
+
+.lista-caracteristicas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.lista-caracteristicas li {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--gris);
+}
+.lista-caracteristicas li::before {
+  content: "✦ ";
+  color: var(--azul);
+  font-size: 0.65rem;
+}
+
+.tarjeta-login {
+  background: var(--fondo-tarjeta);
+  padding: 3rem 2.5rem;
+}
+.titulo-tarjeta {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.4rem;
+}
+
+/* /// CAMPOS DE FORMULARIO: estilos para inputs, selects y sus estados de foco, error y placeholder */
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+.etiqueta-campo {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--gris);
+  transition: color 0.2s;
+}
+.grupo-campo:focus-within .etiqueta-campo {
+  color: var(--azul);
+}
+
+.envoltura-input {
+  position: relative;
+}
+
+.campo-input {
+  font-family: var(--fuente);
+  font-weight: 300;
+  font-size: 0.95rem;
+  width: 100%;
+  padding: 0.72rem 2.6rem 0.72rem 0.9rem;
+  background: var(--fondo-input);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  color: var(--blanco);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.campo-input.sin-icono {
+  padding: 0.72rem 0.9rem;
+}
+.campo-input::placeholder {
+  color: var(--atenuado);
+  font-size: 0.85rem;
+}
+.campo-input:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px var(--azul-brillo);
+}
+
+/* /// ESTADO INVALIDO: borde rojo que aparece cuando un campo no supera la validacion */
+.campo-input.invalido {
+  border-color: var(--rojo);
+  box-shadow: 0 0 0 3px var(--rojo-brillo);
+}
+
+.campo-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238888aa' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+.campo-select option {
+  background: var(--fondo-panel);
+  color: var(--blanco);
+}
+.campo-select option:disabled {
+  color: var(--atenuado);
+}
+
+.boton-ojo {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--atenuado);
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+.boton-ojo:hover {
+  color: var(--azul);
+}
+
+/* /// BOTON SUGERIR: dispara la peticion a la API, colocado junto al input con flexbox */
+.envoltura-sugerir {
+  display: flex;
+  gap: 0.5rem;
+}
+.envoltura-sugerir .campo-input {
+  flex: 1;
+  padding: 0.72rem 0.9rem;
+}
+
+.boton-sugerir {
+  font-family: var(--fuente);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  background: var(--azul-oscuro);
+  border: 1px solid var(--azul);
+  border-radius: 4px;
+  padding: 0 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+  flex-shrink: 0;
+}
+.boton-sugerir:hover {
+  background: var(--azul);
+  box-shadow: 0 0 12px var(--azul-brillo);
+}
+.boton-sugerir:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* /// PISTAS DE CAMPO: mensajes de ayuda en tiempo real con tres colores segun el estado */
+.pista-campo {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  min-height: 1rem;
+  transition: color 0.2s;
+}
+.pista-exito {
+  color: var(--verde);
+}
+.pista-advertencia {
+  color: #d4a820;
+}
+.pista-error {
+  color: #e05070;
+}
+
+.caja-registro {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  width: 100%;
+  max-width: 900px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 60px var(--azul-brillo);
+  animation: revelar 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.panel-registro {
+  background: var(--fondo-panel);
+  padding: 3rem 2rem;
+  border-right: 1px solid var(--borde);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-registro::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--azul), transparent);
+}
+
+.panel-registro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--borde) 1px, transparent 1px),
+    linear-gradient(90deg, var(--borde) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.fila-dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+/* /// MENSAJES DE RETROALIMENTACION: tres variantes con colores distintos segun el contexto */
+.mensaje {
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+.mensaje.exito {
+  background: rgba(26, 109, 255, 0.1);
+  border: 1px solid var(--azul);
+  color: #5d9dff;
+}
+.mensaje.error {
+  background: var(--rojo-brillo);
+  border: 1px solid var(--rojo);
+  color: #e05070;
+}
+.mensaje.advertencia {
+  background: rgba(180, 140, 20, 0.1);
+  border: 1px solid #b8960a;
+  color: #d4a820;
+}
+
+/* /// BARRA DE PROGRESO: animacion visual de carga simulada durante la verificacion del login */
+.envoltura-barra {
+  height: 2px;
+  background: var(--borde);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.relleno-barra {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, var(--azul-oscuro), var(--azul));
+  transition: width 0.9s ease;
+}
+
+.boton-primario {
+  font-family: var(--fuente);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.2em;
+  color: var(--blanco);
+  background: var(--azul-oscuro);
+  border: 1px solid var(--azul);
+  border-radius: 4px;
+  padding: 0.82rem 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.15s;
+}
+.boton-primario:hover {
+  background: var(--azul);
+  box-shadow: 0 0 22px rgba(26, 109, 255, 0.4);
+  transform: translateY(-1px);
+}
+.boton-primario:active {
+  transform: translateY(0);
+}
+.boton-primario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.flecha-boton {
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+.boton-primario:hover .flecha-boton {
+  transform: translateX(4px);
+}
+
+.boton-cerrar-sesion {
+  font-family: var(--fuente);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  background: transparent;
+  border: 1px solid var(--rojo);
+  padding: 0.32rem 0.85rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.boton-cerrar-sesion:hover {
+  background: rgba(196, 32, 64, 0.2);
+  box-shadow: 0 0 10px var(--rojo-brillo);
+}
+
+.enlaces-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+.enlace-atenuado {
+  font-size: 0.72rem;
+  color: var(--atenuado);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.enlace-atenuado:hover {
+  color: var(--gris);
+}
+.punto-separador {
+  color: var(--atenuado);
+  font-size: 0.7rem;
+}
+
+.insignia {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  padding: 0.14rem 0.45rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.insignia-azul {
+  background: rgba(26, 109, 255, 0.12);
+  border: 1px solid var(--azul-oscuro);
+  color: #5d9dff;
+}
+.insignia-amarilla {
+  background: rgba(180, 140, 20, 0.1);
+  border: 1px solid #b8960a;
+  color: #d4a820;
+}
+
+/* /// LAYOUT DASHBOARD: estructura de columna lateral + contenido principal con flexbox */
+#vistaDashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+#vistaDashboard.visible {
+  animation: revelar 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.contenedor-dashboard {
+  display: flex;
+  flex: 1;
+  padding-top: 60px;
+}
+
+/* /// MENU LATERAL FIJO: barra de navegacion que se queda visible mientras el usuario hace scroll */
+.menu-lateral {
+  width: var(--ancho-menu);
+  flex-shrink: 0;
+  background: var(--fondo-panel);
+  border-right: 1px solid var(--borde);
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.menu-lateral-interior {
+  padding: 1.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.etiqueta-menu {
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  color: var(--atenuado);
+  margin-bottom: 0.8rem;
+  padding-left: 0.5rem;
+}
+
+.separador-menu {
+  height: 1px;
+  background: var(--borde);
+  margin: 0.8rem 0;
+}
+
+.item-universidad {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.item-universidad:not(.sin-funcion):hover {
+  background: var(--azul-brillo);
+  border-color: rgba(26, 109, 255, 0.3);
+  transform: translateX(3px);
+}
+.item-universidad.activo {
+  background: var(--azul-brillo);
+  border-color: var(--azul-oscuro);
+}
+.item-universidad.sin-funcion {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.logo-universidad-mini {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* /// ICONO GESTOR: representacion visual del panel de base de datos en el menu lateral */
+.icono-gestor {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--azul);
+}
+
+.img-logo-mini {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nombre-universidad {
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: var(--gris);
+  transition: color 0.2s;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-universidad.activo .nombre-universidad,
+.item-universidad:not(.sin-funcion):hover .nombre-universidad {
+  color: var(--blanco);
+}
+
+.etiqueta-pronto {
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  background: rgba(90, 90, 120, 0.2);
+  border: 1px solid var(--borde);
+  color: var(--atenuado);
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.principal-dashboard {
+  flex: 1;
+  padding: 2.5rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  max-width: calc(100% - var(--ancho-menu));
+  overflow-x: hidden;
+}
+
+.bloque-bienvenida {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  border-left: 3px solid var(--azul);
+  padding-left: 1.4rem;
+}
+
+.imagen-dashboard {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--azul);
+  box-shadow: 0 0 18px var(--azul-brillo);
+  background: var(--fondo-panel);
+  flex-shrink: 0;
+}
+
+.titulo-bienvenida {
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  margin: 0.3rem 0 0.4rem;
+}
+
+.etiqueta-seccion {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--atenuado);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.etiqueta-seccion::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--borde);
+}
+
+.cuadricula-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.tarjeta-estadistica {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 1.1rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.tarjeta-estadistica::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--azul-oscuro), transparent);
+}
+.tarjeta-estadistica:hover {
+  border-color: var(--azul);
+  box-shadow: 0 0 18px var(--azul-brillo);
+}
+
+.numero-estadistica {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--azul);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.numero-estadistica small {
+  font-size: 0.95rem;
+}
+
+.cuadricula-materias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.tarjeta-materia {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.tarjeta-materia:hover {
+  border-color: var(--azul);
+  transform: translateX(4px);
+  box-shadow: 0 0 14px var(--azul-brillo);
+}
+
+.icono-materia {
+  font-size: 1.3rem;
+  width: 1.8rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+.nombre-materia {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.12rem;
+}
+
+.cuadricula-universidades {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.tarjeta-universidad {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.tarjeta-universidad::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--azul-oscuro), transparent);
+}
+.tarjeta-universidad:not(.bloqueada):hover {
+  border-color: var(--azul);
+  box-shadow: 0 0 20px var(--azul-brillo);
+  transform: translateY(-2px);
+}
+.tarjeta-universidad.bloqueada {
+  opacity: 0.5;
+}
+
+.universidad-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.universidad-icono-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.img-logo-tarjeta {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.universidad-nombre {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.universidad-desc {
+  font-size: 0.78rem;
+  color: var(--gris);
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}
+.universidad-acciones {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.boton-universidad {
+  font-family: var(--fuente);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.38rem 0.8rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+  display: inline-block;
+  border: none;
+}
+.boton-universidad-mia {
+  background: var(--azul-brillo);
+  border: 1px solid var(--azul-oscuro);
+  color: #5d9dff;
+}
+.boton-universidad-mia:hover {
+  background: rgba(26, 109, 255, 0.28);
+  box-shadow: 0 0 10px var(--azul-brillo);
+}
+.boton-universidad-oficial {
+  background: transparent;
+  border: 1px solid var(--borde);
+  color: var(--gris);
+}
+.boton-universidad-oficial:hover {
+  border-color: var(--gris);
+  color: var(--blanco);
+}
+.boton-deshabilitado {
+  background: transparent;
+  border: 1px solid var(--borde);
+  color: var(--atenuado);
+  cursor: not-allowed;
+}
+
+/* /// BOTON HAMBURGUESA: visible solo en movil, activa el menu lateral deslizante */
+.boton-menu-movil {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.boton-menu-movil span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--gris);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.boton-menu-movil:hover span {
+  background: var(--blanco);
+}
+
+.fondo-menu-movil {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 149;
+}
+
+.barra-navegacion-plan {
+  margin-bottom: 1.8rem;
+}
+
+/* /// PLAN ACADEMICO: estilos del encabezado, foto de campus y semestres dentro del panel de plan */
+.encabezado-plan {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.8rem;
+  padding: 2rem 0 2.5rem;
+  border-bottom: 1px solid var(--borde);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.logo-plan-contenedor {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.img-logo-plan {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.encabezado-plan-texto {
+  flex: 1;
+  min-width: 200px;
+}
+.titulo-plan {
+  font-weight: 700;
+  font-size: 2.4rem;
+  line-height: 1;
+  margin: 0.4rem 0 0.5rem;
+}
+.subtitulo-plan {
+  font-size: 1rem;
+  color: var(--gris);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.8rem;
+}
+.desc-plan {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-bottom: 1rem;
+}
+.etiquetas-plan {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.etiqueta-dato {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--gris);
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  padding: 0.3rem 0.7rem;
+  border-radius: 3px;
+}
+.enlace-oficial-bloque {
+  flex-shrink: 0;
+}
+.boton-oficial {
+  font-family: var(--fuente);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blanco);
+  background: var(--azul-oscuro);
+  border: 1px solid var(--azul);
+  padding: 0.7rem 1.2rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+  display: inline-block;
+}
+.boton-oficial:hover {
+  background: var(--azul);
+  box-shadow: 0 0 18px rgba(26, 109, 255, 0.4);
+}
+
+.seccion-campus {
+  margin-bottom: 2.5rem;
+}
+.contenedor-foto-campus {
+  width: 65%;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 30px var(--azul-brillo);
+}
+.foto-campus {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.foto-campus:hover {
+  transform: scale(1.02);
+}
+
+.grid-semestres {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.semestre-bloque {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  animation: revelar 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.semestre-bloque:hover {
+  border-color: var(--azul);
+  box-shadow: 0 0 16px var(--azul-brillo);
+}
+.semestre-numero {
+  background: var(--fondo-panel);
+  border-right: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+}
+.semestre-materias {
+  padding: 1rem 1.4rem;
+}
+.semestre-titulo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--blanco);
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+}
+.lista-materias {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.lista-materias li {
+  font-size: 0.78rem;
+  color: var(--gris);
+  letter-spacing: 0.04em;
+  padding-left: 0.9rem;
+  position: relative;
+}
+.lista-materias li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--azul-oscuro);
+}
+.nota-modulos {
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 1.2rem 1.4rem;
+  margin-top: 0.6rem;
+}
+.nota-modulos .etiqueta-pequena {
+  margin-bottom: 0.9rem;
+  display: block;
+}
+.grid-modulos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.modulo-item {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--gris);
+  background: var(--azul-brillo);
+  border: 1px solid var(--azul-oscuro);
+  padding: 0.3rem 0.7rem;
+  border-radius: 3px;
+}
+
+/* /// GESTOR DE USUARIOS: layout y estilos del panel de administracion con dos columnas */
+.encabezado-gestor {
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid var(--borde);
+  margin-bottom: 2rem;
+}
+.contenedor-gestor {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.8rem;
+  align-items: start;
+}
+
+.registro-box {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 1.8rem;
+  position: relative;
+  overflow: hidden;
+}
+.registro-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--azul), transparent);
+}
+
+.visor-datos {
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 1.8rem;
+}
+.visor-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.titulo-gestor-seccion {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  margin-bottom: 0.5rem;
+}
+
+.lista-usuarios-gestor {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.lista-usuarios-gestor::-webkit-scrollbar {
+  width: 4px;
+}
+.lista-usuarios-gestor::-webkit-scrollbar-track {
+  background: var(--fondo-panel);
+}
+.lista-usuarios-gestor::-webkit-scrollbar-thumb {
+  background: var(--borde);
+  border-radius: 2px;
+}
+
+.item-usuario-gestor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 0.65rem 0.9rem;
+  transition: border-color 0.2s;
+  animation: revelar 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.item-usuario-gestor:hover {
+  border-color: var(--azul);
+}
+.info-usuario-gestor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.nombre-usuario-gestor {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--blanco);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.id-usuario-gestor {
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+.boton-eliminar-usuario {
+  font-family: var(--fuente);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rojo);
+  background: transparent;
+  border: 1px solid var(--rojo);
+  border-radius: 3px;
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.boton-eliminar-usuario:hover {
+  background: var(--rojo-brillo);
+  box-shadow: 0 0 8px var(--rojo-brillo);
+}
+
+.texto-lista-vacia {
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 2rem 0;
+  letter-spacing: 0.08em;
+}
+
+/* /// ANIMACIONES GLOBALES: efectos de entrada y movimiento reutilizados en toda la aplicacion */
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    text-shadow: 0 0 8px var(--azul);
+  }
+  50% {
+    text-shadow: none;
+    opacity: 0.6;
+  }
+}
+
+@keyframes sacudir {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.sacudir {
+  animation: sacudir 0.45s ease both;
+}
+
+/* /// RESPONSIVE: ajustes para tablets y moviles, el menu lateral se convierte en cajón deslizante */
+@media (max-width: 900px) {
+  .cuadricula-universidades {
+    grid-template-columns: 1fr;
+  }
+  .contenedor-foto-campus {
+    width: 85%;
+  }
+  .contenedor-gestor {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-lateral {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    z-index: 150;
+    height: calc(100vh - 60px);
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .menu-lateral.abierto {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+  }
+  .boton-menu-movil {
+    display: flex;
+  }
+  .principal-dashboard {
+    max-width: 100%;
+    padding: 1.8rem 1.2rem 2.5rem;
+  }
+  .contenedor-dashboard {
+    padding-top: 0;
+  }
+  .bloque-reloj-usuario {
+    display: none;
+  }
+  .logo-plan-contenedor {
+    width: 70px;
+    height: 70px;
+  }
+  .encabezado-plan {
+    gap: 1.2rem;
+  }
+  .titulo-plan {
+    font-size: 1.8rem;
+  }
+  .semestre-bloque {
+    grid-template-columns: 40px 1fr;
+  }
+  .fila-dos-columnas {
+    grid-template-columns: 1fr;
+  }
+  .caja-registro {
+    grid-template-columns: 1fr;
+  }
+  .panel-registro {
+    display: none;
+  }
+  .contenedor-foto-campus {
+    width: 100%;
+  }
+}
+
+@media (max-width: 660px) {
+  .caja-login {
+    grid-template-columns: 1fr;
+  }
+  .panel-login {
+    display: none;
+  }
+  .tarjeta-login {
+    padding: 2rem 1.4rem;
+  }
+  nav {
+    display: none;
+  }
+  .cuadricula-estadisticas {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cuadricula-materias {
+    grid-template-columns: 1fr;
+  }
+  .bloque-bienvenida {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
